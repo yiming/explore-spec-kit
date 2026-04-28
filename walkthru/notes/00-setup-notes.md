@@ -21,16 +21,18 @@
 
 | 步驟 | 指令 | 結果 | 備註 |
 |---|---|---|---|
-| 前置確認 | `dotnet --version` | <!-- 版本號 --> | |
-| 前置確認 | `specify --version` | <!-- 版本號 --> | |
-| Step 1 | `mkdir luminos-speckit` | <!-- OK/失敗 --> | `git init` 跳過，沿用 spec-kit repo |
-| Step 2 | `dotnet new sln` + 3 projects | <!-- OK/失敗 --> | |
-| Step 3 | NuGet 安裝 | <!-- OK/失敗 --> | |
-| Step 4 | 建立 CLAUDE.md | <!-- OK/失敗 --> | |
-| Step 5 | 建立 `specs/features/` | <!-- OK/失敗 --> | |
-| Step 6 | `specify init` | <!-- OK/失敗 --> | |
-| Step 7 | 驗證 `/speckit:constitution` | <!-- OK/失敗 --> | |
-| Step 8 | `git commit` | <!-- OK/失敗 --> | |
+| 前置確認 | `dotnet --version` | 10.0.202 | |
+| 前置確認 | `uv --version` | 0.11.8 | specify-cli 透過 uv 安裝 |
+| 前置確認 | `specify --version` | 0.8.2.dev0 | |
+| Step 1 | `mkdir luminos-speckit` | OK | `git init` 跳過，沿用 spec-kit repo |
+| Step 2 | `dotnet new sln` + 3 projects | OK | DAL/BLL/Web + 專案參考全數設定 |
+| Step 3 | NuGet 安裝 | OK | EFCore.Sqlite, Identity, Design, Identity.UI |
+| Step 3 | `dotnet build` | 0 errors | |
+| Step 4 | 建立 CLAUDE.md | OK | specify init 後自動追加 SPECKIT 區塊 |
+| Step 5 | 建立 `specs/features/` | OK | |
+| Step 6 | `specify init . --integration claude --force --offline` | OK | 需 PowerShell 執行（bash TTY 問題） |
+| Step 7 | 驗證 skills 目錄 | OK | `.claude/skills/` 下 14 個 speckit-* |
+| Step 8 | `git commit` | 待執行 | |
 
 ---
 
@@ -38,9 +40,11 @@
 
 | 項目 | walkthru 預期 | 實際結果 | 差異說明 |
 |---|---|---|---|
-| specify init 輸出的檔案數 | 9 個 speckit_*.md + 1 SKILL.md | <!-- 實際 --> | |
-| CLAUDE.md 內容 | 依 walkthru 範本 | <!-- 有無修改 --> | |
-| 初始 build 結果 | 0 errors | <!-- 實際 --> | |
+| specify init 輸出位置 | `.claude/commands/` 9 個 speckit_*.md | `.claude/skills/` 14 個 speckit-* | [版本差異] v0.8.2 改用 skills 架構 |
+| 指令格式 | `/speckit:constitution`（冒號） | `/speckit-constitution`（連字號） | [版本差異] 同上 |
+| specify init 執行方式 | 直接 bash | 需 PowerShell（bash TTY 無法互動） | [環境差異] Windows bash 無法處理 TUI |
+| CLAUDE.md 內容 | 依 walkthru 範本 | 自動追加 `<!-- SPECKIT START -->` 區塊 | 正常行為，specify init 注入 |
+| 初始 build 結果 | 0 errors | 0 errors | ✓ 符合 |
 
 ---
 
@@ -58,10 +62,10 @@
 
 ## 完成確認
 
-- [ ] `dotnet build` 通過（0 errors）
-- [ ] `.claude/commands/` 下有 9 個 speckit_*.md
-- [ ] `specs/features/` 目錄存在
-- [ ] `CLAUDE.md` 在根目錄
+- [x] `dotnet build` 通過（0 errors）
+- [x] `.claude/skills/` 下有 14 個 speckit-* skills（walkthru 預期 commands/，版本差異）
+- [x] `specs/features/` 目錄存在
+- [x] `CLAUDE.md` 在根目錄
 - [ ] git commit 已建立
 
-**完成時間**：<!-- 填入 -->
+**完成時間**：2026-04-29

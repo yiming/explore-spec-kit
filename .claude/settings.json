@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python .claude/hooks/check-paths.py"
+            "command": "python D:/dev/ai-dev-research/research/specs/spec-kit/.claude/hooks/check-paths.py"
           }
         ]
       }
