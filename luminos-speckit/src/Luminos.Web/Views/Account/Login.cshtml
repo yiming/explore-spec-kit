@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "消費者登入";
+    var returnUrl = ViewBag.ReturnUrl as string;
+}
+
+<div class="flex min-h-screen items-center justify-center bg-base-200">
+    <div class="card w-full max-w-sm shadow-xl bg-base-100">
+        <div class="card-body">
+            <h2 class="card-title text-2xl justify-center">會員登入</h2>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-error">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form method="post" asp-action="Login" asp-controller="Account"
+                  asp-route-returnUrl="@returnUrl">
+                @Html.AntiForgeryToken()
+                <div class="form-control mt-2">
+                    <label class="label"><span class="label-text">Email</span></label>
+                    <input type="email" name="email" class="input input-bordered" required />
+                </div>
+                <div class="form-control mt-2">
+                    <label class="label"><span class="label-text">密碼</span></label>
+                    <input type="password" name="password" class="input input-bordered" required />
+                </div>
+                <div class="form-control mt-3">
+                    <label class="label cursor-pointer justify-start gap-2">
+                        <input type="checkbox" name="rememberMe" value="true" class="checkbox checkbox-primary checkbox-sm" />
+                        <span class="label-text">記住我（30 天）</span>
+                    </label>
+                </div>
+                <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary w-full">登入</button>
+                </div>
+            </form>
+
+            <p class="text-center mt-4 text-sm">
+                尚未有帳號？<a asp-action="Register" class="link link-primary">立即註冊</a>
+            </p>
+        </div>
+    </div>
+</div>

@@ -865,7 +865,10 @@
         },
         "runtime": {
           "bin/placeholder/Luminos.BLL.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       },
       "Luminos.DAL/1.0.0": {
         "type": "project",

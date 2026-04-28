@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "消費者註冊";
+}
+
+<div class="flex min-h-screen items-center justify-center bg-base-200">
+    <div class="card w-full max-w-sm shadow-xl bg-base-100">
+        <div class="card-body">
+            <h2 class="card-title text-2xl justify-center">建立帳號</h2>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-error">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form method="post" asp-action="Register" asp-controller="Account">
+                @Html.AntiForgeryToken()
+                <div class="form-control mt-2">
+                    <label class="label"><span class="label-text">Email</span></label>
+                    <input type="email" name="email" class="input input-bordered" required />
+                </div>
+                <div class="form-control mt-2">
+                    <label class="label"><span class="label-text">密碼</span></label>
+                    <input type="password" name="password" class="input input-bordered" required />
+                </div>
+                <div class="form-control mt-2">
+                    <label class="label"><span class="label-text">確認密碼</span></label>
+                    <input type="password" name="confirmPassword" class="input input-bordered" required />
+                </div>
+                <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary w-full">註冊</button>
+                </div>
+            </form>
+
+            <p class="text-center mt-4 text-sm">
+                已有帳號？<a asp-action="Login" class="link link-primary">登入</a>
+            </p>
+        </div>
+    </div>
+</div>

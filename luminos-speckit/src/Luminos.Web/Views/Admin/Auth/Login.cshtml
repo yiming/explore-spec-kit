@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "後台登入";
+    Layout = "~/Views/Admin/Shared/_AdminLayout.cshtml";
+}
+
+<div style="max-width:360px;margin:4rem auto;padding:2rem;border:1px solid #e2e8f0;border-radius:.5rem;">
+    <h2 style="text-align:center;margin-bottom:1.5rem;">管理員登入</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div style="background:#fee2e2;color:#991b1b;padding:.75rem;border-radius:.25rem;margin-bottom:1rem;">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p style="margin:0;">@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form method="post" asp-area="Admin" asp-controller="Auth" asp-action="Login">
+        @Html.AntiForgeryToken()
+        <div style="margin-bottom:1rem;">
+            <label style="display:block;margin-bottom:.25rem;">Email</label>
+            <input type="email" name="email" style="width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:.25rem;" required />
+        </div>
+        <div style="margin-bottom:1.5rem;">
+            <label style="display:block;margin-bottom:.25rem;">密碼</label>
+            <input type="password" name="password" style="width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:.25rem;" required />
+        </div>
+        <button type="submit" style="width:100%;padding:.75rem;background:#1e293b;color:#fff;border:none;border-radius:.25rem;cursor:pointer;">
+            登入
+        </button>
+    </form>
+</div>
