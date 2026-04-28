@@ -25,7 +25,7 @@ Spec.Kit 是「**規格優先，Claude 驅動**」的工作流程：
 
 ## 執行說明
 
-1. 開啟獨立的 Cursor 視窗，載入 `luminos/` 專案
+1. 開啟獨立的 Cursor 視窗，載入 `luminos-speckit/` 專案
 2. 確保 Claude Code 已連線（`claude` CLI 可用）
 3. 按照 walkthru 單元**依序執行**，不要跳過
 4. 每個單元結束時都有 `git commit` 指令，務必執行以保留進度

@@ -26,13 +26,14 @@ specify --version      # 確認安裝成功
 
 ---
 
-## Step 1 — 建立專案目錄與 Git Repo
+## Step 1 — 建立專案目錄
 
 ```bash
-mkdir luminos-speckit && cd luminos-speckit
-git init
-git branch -M main
+mkdir luminos-speckit
 ```
+
+> `git init` 與 `git branch -M main` 跳過——`luminos-speckit/` 建在 spec-kit repo 內，
+> 直接沿用已存在的 git repo，不另建獨立 repo。
 
 ---
 

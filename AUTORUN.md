@@ -23,12 +23,20 @@
 
 ## 執行前必讀
 
-**工作目錄**：`luminos-speckit/`（這個資料夾必須先建立，或由 Stage 0 建立）  
-**參考劇本**：`../specs/spec-kit/walkthru/{N}-*.md`（相對於 luminos-speckit 的上層）  
-**筆記位置**：`../specs/spec-kit/walkthru/notes/{N}-*-notes.md`
+**工作目錄**：`spec-kit/luminos-speckit/`（在本 repo 內，由 Stage 0 的 `mkdir` 建立）  
+**參考劇本**：`spec-kit/walkthru/{N}-*.md`（與 `luminos-speckit/` 同層）  
+**筆記位置**：`spec-kit/walkthru/notes/{N}-*-notes.md`
 
-> 若你在 ai-dev-research/research/ 根目錄下執行，路徑為  
-> `specs/spec-kit/walkthru/` 和 `specs/spec-kit/walkthru/notes/`
+---
+
+## 路徑安全規則
+
+> **所有 shell 指令一律使用相對路徑。**  
+> 嚴禁對 `spec-kit/` 以外的路徑執行建立、修改或刪除操作。
+
+- `walkthru/*.md`、`AUTORUN.md`、`README.md` 在執行期間為**唯讀**，不得修改。
+- 唯一合法的寫入區：`luminos-speckit/`（專案程式碼）與 `walkthru/notes/`（筆記）。
+- 此規則由 `.claude/hooks/check-paths.py` 在機制層強制執行。
 
 ---
 
