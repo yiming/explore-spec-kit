@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Luminos.BLL/Luminos.BLL.csproj" />
+    <Project Path="src/Luminos.DAL/Luminos.DAL.csproj" />
+    <Project Path="src/Luminos.Web/Luminos.Web.csproj" />
+  </Folder>
+</Solution>
