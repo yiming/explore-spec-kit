@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(git --version)",
+      "Bash(uv --version)",
+      "Bash(specify --version)",
+      "Read(//d/dev/ai-dev-research/research/**)",
+      "Bash(dotnet new *)"
+    ]
+  }
+}
