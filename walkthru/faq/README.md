@@ -5,3 +5,5 @@
 | 編號 | 檔案 | 問題摘要 |
 |------|------|----------|
 | FAQ-001 | [FAQ-001-specify-init.md](FAQ-001-specify-init.md) | `specify init` 是什麼？會建立什麼？為什麼常常卡住？ |
+| FAQ-002 | [FAQ-002-speckit-commands.md](FAQ-002-speckit-commands.md) | Spec.Kit 有哪些指令？各自做什麼？ |
+| FAQ-003 | [FAQ-003-specs-folder.md](FAQ-003-specs-folder.md) | `specs/` 資料夾裡有什麼？各檔案作用、由誰建、注意事項 |
