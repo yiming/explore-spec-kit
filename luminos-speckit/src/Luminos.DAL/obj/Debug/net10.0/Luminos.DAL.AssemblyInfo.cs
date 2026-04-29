@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Luminos.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7081463828fb1078f419d3e05693b62a194413e9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da6b5fa0de1d12d0c5c8cb1e4114ae01552667bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("Luminos.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Luminos.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
