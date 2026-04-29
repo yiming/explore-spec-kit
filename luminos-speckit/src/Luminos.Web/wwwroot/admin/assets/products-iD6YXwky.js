@@ -1,1 +1,0 @@
-import{t as e}from"./axios-CEHvo1mT.js";var t=`/api/admin/products`,n=(n=1,r=20)=>e.get(t,{params:{page:n,pageSize:r}}),r=n=>e.get(`${t}/${n}`),i=n=>e.post(t,n),a=(n,r)=>e.put(`${t}/${n}`,r),o=n=>e.patch(`${t}/${n}/toggle`),s=n=>e.delete(`${t}/${n}`);export{o as a,n as i,s as n,a as o,r,i as t};
