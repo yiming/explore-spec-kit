@@ -1,4 +1,4 @@
-# FAQ-004：`/speckit-tasks`、`/speckit-implement`、`/speckit-checklist` 深入說明
+# FAQ-010：`/speckit-tasks`、`/speckit-implement`、`/speckit-checklist` 深入說明
 
 > FAQ-002 有整體概述。本篇針對這三個指令，說明「實際產出長什麼樣、如何執行、需要注意什麼」。
 
