@@ -8,10 +8,20 @@
     ".NETCoreApp,Version=v10.0": {
       "Luminos.BLL/1.0.0": {
         "dependencies": {
-          "Luminos.DAL": "1.0.0"
+          "Luminos.DAL": "1.0.0",
+          "Markdig": "1.1.3",
+          "Slugify.Core": "5.1.1"
         },
         "runtime": {
           "Luminos.BLL.dll": {}
+        }
+      },
+      "Markdig/1.1.3": {
+        "runtime": {
+          "lib/net10.0/Markdig.dll": {
+            "assemblyVersion": "1.1.0.0",
+            "fileVersion": "1.1.3.0"
+          }
         }
       },
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.7": {
@@ -93,6 +103,14 @@
           "lib/net10.0/Microsoft.Extensions.DependencyModel.dll": {
             "assemblyVersion": "10.0.0.7",
             "fileVersion": "10.0.726.21808"
+          }
+        }
+      },
+      "Slugify.Core/5.1.1": {
+        "runtime": {
+          "lib/netstandard2.0/Slugify.Core.dll": {
+            "assemblyVersion": "5.1.1.0",
+            "fileVersion": "5.1.1.0"
           }
         }
       },
@@ -266,6 +284,13 @@
       "serviceable": false,
       "sha512": ""
     },
+    "Markdig/1.1.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-wboYc6YToID7koq+onej7rjd/kv4urZaZ4QMiJoF/jXt/ZlXe2Af9gWG4nOe5tk654UaOPYvKL64iFum7qWEYA==",
+      "path": "markdig/1.1.3",
+      "hashPath": "markdig.1.1.3.nupkg.sha512"
+    },
     "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.7": {
       "type": "package",
       "serviceable": true,
@@ -321,6 +346,13 @@
       "sha512": "sha512-gCglFg/9Chu3lyJNytRuQAYM3mXQKNs1i01Cz2bc545QaHQ+LbBb4O5UCfu968Gro3ZVSOZ/ktilmPcaUSGSZA==",
       "path": "microsoft.extensions.dependencymodel/10.0.7",
       "hashPath": "microsoft.extensions.dependencymodel.10.0.7.nupkg.sha512"
+    },
+    "Slugify.Core/5.1.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-9dsxewpdgnLgOVN6dIRX3XvlEy1XpLbE2nd2bFebcW0XPdysU1WgQUXChFcAfjHpdfImBxMUe33PTwZOuU531Q==",
+      "path": "slugify.core/5.1.1",
+      "hashPath": "slugify.core.5.1.1.nupkg.sha512"
     },
     "SQLitePCLRaw.bundle_e_sqlite3/2.1.11": {
       "type": "package",

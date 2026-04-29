@@ -1,0 +1,30 @@
+@model Luminos.BLL.Services.ArticleDetailDto
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+@section Head {
+    @await Html.PartialAsync("_ArticleMeta", Model)
+}
+
+<div class="container mx-auto px-4 py-8 max-w-3xl">
+    <h1 class="text-4xl font-bold mb-4">@Model.Title</h1>
+
+    @if (Model.PublishedAt.HasValue)
+    {
+        <p class="text-gray-400 text-sm mb-6">發布於 @Model.PublishedAt.Value.ToString("yyyy-MM-dd")</p>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.CoverImage))
+    {
+        <img src="@Model.CoverImage" alt="@Model.Title" class="w-full rounded-xl mb-6" />
+    }
+
+    <div class="prose max-w-none">
+        @Html.Raw(Model.BodyHtml)
+    </div>
+
+    <div class="mt-8">
+        <a asp-action="Index" class="btn btn-outline btn-sm">← 返回列表</a>
+    </div>
+</div>

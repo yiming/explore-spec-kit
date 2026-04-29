@@ -1,0 +1,7 @@
+@model Luminos.BLL.Services.ArticleDetailDto
+<title>@Model.Title — Luminos 光明數位</title>
+<meta name="description" content="@Model.Summary" />
+<meta property="og:title" content="@Model.Title" />
+<meta property="og:description" content="@Model.Summary" />
+<meta property="og:image" content="@(Model.CoverImage ?? "/images/default-og.jpg")" />
+<link rel="canonical" href="@Url.Action("Detail", "Article", new { slug = Model.Slug }, Context.Request.Scheme)" />

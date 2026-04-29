@@ -15,7 +15,13 @@
       "PowerShell(cd D:\\\\dev\\\\ai-dev-research\\\\research\\\\specs\\\\spec-kit\\\\luminos-speckit; $env:TERM = \"dumb\"; specify init . --integration claude --force --offline 2>&1)",
       "Bash(git commit -m ' *)",
       "Bash(git add *)",
-      "Bash(dotnet ef *)"
+      "Bash(dotnet ef *)",
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(mkdir -p d:/dev/ai-dev-research/research/specs/spec-kit/luminos-speckit/src/Luminos.Admin)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)"
     ]
   }
 }

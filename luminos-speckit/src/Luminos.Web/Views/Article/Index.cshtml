@@ -1,0 +1,49 @@
+@model Luminos.BLL.Services.PagedResult<Luminos.BLL.Services.ArticleDto>
+@{
+    ViewData["Title"] = "文章列表";
+    var category = ViewBag.Category as string;
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <h1 class="text-3xl font-bold mb-8">文章列表</h1>
+
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-gray-500">目前沒有已發布的文章。</p>
+    }
+    else
+    {
+        <div class="grid gap-6">
+            @foreach (var article in Model.Items)
+            {
+                <div class="card bg-base-100 shadow">
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <a asp-action="Detail" asp-route-slug="@article.Slug" class="link link-primary">
+                                @article.Title
+                            </a>
+                        </h2>
+                        @if (!string.IsNullOrEmpty(article.Summary))
+                        {
+                            <p class="text-gray-600">@article.Summary</p>
+                        }
+                        <div class="text-sm text-gray-400">
+                            @article.PublishedAt?.ToString("yyyy-MM-dd")
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <div class="flex justify-center gap-2 mt-8">
+                @for (int p = 1; p <= Model.TotalPages; p++)
+                {
+                    <a asp-action="Index" asp-route-page="@p" asp-route-category="@category"
+                       class="btn btn-sm @(p == Model.Page ? "btn-primary" : "btn-outline")">@p</a>
+                }
+            </div>
+        }
+    }
+</div>

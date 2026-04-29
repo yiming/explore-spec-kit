@@ -27,6 +27,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IArticleService, ArticleService>();
+
+builder.Services.AddCors(options =>
+    options.AddPolicy("VueDevServer", p =>
+        p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 builder.Services.AddControllersWithViews();
 
@@ -39,6 +45,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("VueDevServer");
 app.UseRouting();
 
 app.UseAuthentication();
