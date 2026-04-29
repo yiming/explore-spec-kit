@@ -1,0 +1,60 @@
+@model Luminos.BLL.Services.SearchResultDto
+@{
+    ViewData["Title"] = $"搜尋：{Model.Query}";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-5xl">
+    <h1 class="text-2xl font-bold mb-6">搜尋「@Model.Query」的結果</h1>
+
+    @if (!Model.Articles.Any() && !Model.Products.Any())
+    {
+        <div class="text-center py-16 text-gray-500">
+            <p class="text-xl">找不到符合「@Model.Query」的結果</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline mt-4">返回首頁</a>
+        </div>
+    }
+    else
+    {
+        <!-- 文章結果 -->
+        @if (Model.Articles.Any())
+        {
+            <section class="mb-10">
+                <h2 class="text-xl font-bold mb-4">文章（@Model.Articles.Count 筆）</h2>
+                <div class="grid gap-4">
+                    @foreach (var a in Model.Articles)
+                    {
+                        <a asp-controller="Article" asp-action="Detail" asp-route-slug="@a.Slug"
+                           class="card bg-base-100 shadow p-4 hover:shadow-md transition-shadow">
+                            <h3 class="font-bold">@a.Title</h3>
+                            <p class="text-gray-500 text-sm">@a.Summary</p>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+
+        <!-- 商品結果 -->
+        @if (Model.Products.Any())
+        {
+            <section>
+                <h2 class="text-xl font-bold mb-4">商品（@Model.Products.Count 筆）</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    @foreach (var p in Model.Products)
+                    {
+                        <a asp-controller="Product" asp-action="Detail" asp-route-slug="@p.Slug"
+                           class="card bg-base-100 shadow hover:shadow-md transition-shadow">
+                            <figure>
+                                <img src="@(p.MainImage ?? "/images/no-product.jpg")" alt="@p.Name"
+                                     class="w-full h-36 object-cover" />
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="text-sm font-medium">@p.Name</p>
+                                <p class="text-primary font-bold text-sm">NT$ @p.Price.ToString("N0")</p>
+                            </div>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    }
+</div>

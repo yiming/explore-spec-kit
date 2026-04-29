@@ -3,6 +3,14 @@
     ViewData["Title"] = "商品列表";
     var category = ViewBag.Category as string;
     var sort = ViewBag.Sort as string;
+    ViewData["CurrentPage"] = Model.Page;
+    ViewData["TotalPages"] = Model.TotalPages;
+    ViewData["PagingAction"] = "Index";
+    ViewData["PagingController"] = "Product";
+    var pgExtra = new Dictionary<string, string>();
+    if (!string.IsNullOrEmpty(category)) pgExtra["category"] = category;
+    if (!string.IsNullOrEmpty(sort)) pgExtra["sort"] = sort;
+    ViewData["PagingExtra"] = pgExtra;
 }
 
 <div class="container mx-auto px-4 py-8 max-w-6xl">
@@ -43,16 +51,6 @@
                 </a>
             }
         </div>
-
-        @if (Model.TotalPages > 1)
-        {
-            <div class="flex justify-center gap-2 mt-8">
-                @for (int pg = 1; pg <= Model.TotalPages; pg++)
-                {
-                    <a asp-action="Index" asp-route-page="@pg" asp-route-category="@category" asp-route-sort="@sort"
-                       class="btn btn-sm @(pg == Model.Page ? "btn-primary" : "btn-outline")">@pg</a>
-                }
-            </div>
-        }
+        @await Html.PartialAsync("_Pagination")
     }
 </div>

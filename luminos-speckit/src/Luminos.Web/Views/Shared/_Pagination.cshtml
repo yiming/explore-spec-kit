@@ -1,0 +1,19 @@
+@{
+    int currentPage = ViewData["CurrentPage"] is int cp ? cp : 1;
+    int totalPages = ViewData["TotalPages"] is int tp ? tp : 1;
+    string action = ViewData["PagingAction"] as string ?? "Index";
+    string controller = ViewData["PagingController"] as string ?? "";
+    var extra = ViewData["PagingExtra"] as Dictionary<string, string> ?? new();
+}
+
+@if (totalPages > 1)
+{
+    <div class="flex justify-center gap-2 mt-8">
+        @for (int p = 1; p <= totalPages; p++)
+        {
+            var rv = new Dictionary<string, string>(extra) { ["page"] = p.ToString() };
+            <a asp-action="@action" asp-controller="@controller" asp-all-route-data="@rv"
+               class="btn btn-sm @(p == currentPage ? "btn-primary" : "btn-outline")">@p</a>
+        }
+    </div>
+}

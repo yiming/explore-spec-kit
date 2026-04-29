@@ -131,3 +131,12 @@
 - 前台購物車互動以 Vue 3 CDN 嵌入 MVC，不使用獨立 SPA
 - 訂單取消後庫存不自動恢復（Demo 簡化，管理員手動補庫存）
 - 結帳成功後跳轉至 `/account/orders/{id}` 訂單詳情頁
+
+## 已知限制（Demo）
+
+> **庫存競爭條件（Race Condition）**：庫存扣減使用「建立訂單前驗證」的樂觀策略，
+> 高並發下（兩個使用者同時結帳同一商品的最後庫存）可能出現超賣。
+> Demo 規模（單一開發者環境）下此風險可接受。
+> 生產環境應使用資料庫行鎖（`SELECT FOR UPDATE`）或 EF Core 樂觀鎖（RowVersion）。
+>
+> 此為 `/speckit-analyze` 於 Stage 5 識別的已知限制，在此明確文件化。

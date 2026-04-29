@@ -2,6 +2,13 @@
 @{
     ViewData["Title"] = "文章列表";
     var category = ViewBag.Category as string;
+    ViewData["CurrentPage"] = Model.Page;
+    ViewData["TotalPages"] = Model.TotalPages;
+    ViewData["PagingAction"] = "Index";
+    ViewData["PagingController"] = "Article";
+    ViewData["PagingExtra"] = string.IsNullOrEmpty(category)
+        ? new Dictionary<string, string>()
+        : new Dictionary<string, string> { ["category"] = category };
 }
 
 <div class="container mx-auto px-4 py-8 max-w-4xl">
@@ -34,16 +41,6 @@
                 </div>
             }
         </div>
-
-        @if (Model.TotalPages > 1)
-        {
-            <div class="flex justify-center gap-2 mt-8">
-                @for (int p = 1; p <= Model.TotalPages; p++)
-                {
-                    <a asp-action="Index" asp-route-page="@p" asp-route-category="@category"
-                       class="btn btn-sm @(p == Model.Page ? "btn-primary" : "btn-outline")">@p</a>
-                }
-            </div>
-        }
+        @await Html.PartialAsync("_Pagination")
     }
 </div>
