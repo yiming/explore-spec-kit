@@ -1,0 +1,13 @@
+@model Luminos.BLL.Services.CartDto
+@{
+    ViewData["Title"] = "結帳";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-3xl">
+    <h1 class="text-3xl font-bold mb-6">結帳</h1>
+    <div id="checkout-app"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/checkout.js" asp-append-version="true"></script>
+}

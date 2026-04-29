@@ -1,0 +1,37 @@
+@model Luminos.BLL.Services.OrderDetailDto
+@{
+    ViewData["Title"] = $"訂單 #{Model.Id}";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-3xl">
+    <h1 class="text-3xl font-bold mb-2">訂單 #@Model.Id</h1>
+    <p class="text-gray-500 mb-6">@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm") — 狀態：<strong>@Model.Status</strong></p>
+
+    <h2 class="text-xl font-bold mb-3">商品明細</h2>
+    <table class="table w-full mb-6">
+        <thead><tr><th>商品名稱</th><th>單價</th><th>數量</th><th>小計</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>NT$ @item.UnitPrice.ToString("N0")</td>
+                    <td>@item.Quantity</td>
+                    <td>NT$ @item.Subtotal.ToString("N0")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr><th colspan="3" class="text-right">合計</th><th>NT$ @Model.TotalAmount.ToString("N0")</th></tr>
+        </tfoot>
+    </table>
+
+    <h2 class="text-xl font-bold mb-3">收件資訊</h2>
+    <p>收件人：@Model.RecipientName</p>
+    <p>電話：@Model.RecipientPhone</p>
+    <p>地址：@Model.ShippingAddress</p>
+
+    <div class="mt-6">
+        <a asp-action="Index" class="btn btn-outline btn-sm">← 返回訂單列表</a>
+    </div>
+</div>

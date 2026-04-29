@@ -13,6 +13,10 @@ public class LuminosDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Article> Articles => Set<Article>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<ProductImage> ProductImages => Set<ProductImage>();
+    public DbSet<ShoppingCart> ShoppingCarts => Set<ShoppingCart>();
+    public DbSet<CartItem> CartItems => Set<CartItem>();
+    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -58,6 +62,31 @@ public class LuminosDbContext : IdentityDbContext<IdentityUser>
              .WithMany(p => p.Images)
              .HasForeignKey(pi => pi.ProductId)
              .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<ShoppingCart>(e =>
+        {
+            e.HasIndex(sc => sc.UserId).IsUnique();
+        });
+
+        builder.Entity<CartItem>(e =>
+        {
+            e.HasIndex(ci => new { ci.CartId, ci.ProductId }).IsUnique();
+            e.HasOne(ci => ci.Cart).WithMany(sc => sc.Items)
+             .HasForeignKey(ci => ci.CartId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(ci => ci.Product).WithMany()
+             .HasForeignKey(ci => ci.ProductId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Order>(e =>
+        {
+            e.HasIndex(o => new { o.UserId, o.Status });
+        });
+
+        builder.Entity<OrderItem>(e =>
+        {
+            e.HasOne(oi => oi.Order).WithMany(o => o.Items)
+             .HasForeignKey(oi => oi.OrderId).OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

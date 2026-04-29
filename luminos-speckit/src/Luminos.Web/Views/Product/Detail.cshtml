@@ -48,9 +48,10 @@
             @if (Model.Stock > 0)
             {
                 <p class="text-sm text-gray-500 mb-4">庫存：@Model.Stock 件</p>
-                <button class="btn btn-primary btn-wide" id="addToCart" data-product-id="@Model.Id">
-                    加入購物車
-                </button>
+                <div id="product-detail-app"
+                     data-product-id="@Model.Id"
+                     data-logged-in="@User.Identity?.IsAuthenticated.ToString().ToLower()">
+                </div>
             }
             else
             {
@@ -65,6 +66,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="~/js/product-detail.js" asp-append-version="true"></script>
 <script>
     new Swiper('.swiper', {
         loop: @(Model.Images.Count > 1 ? "true" : "false"),

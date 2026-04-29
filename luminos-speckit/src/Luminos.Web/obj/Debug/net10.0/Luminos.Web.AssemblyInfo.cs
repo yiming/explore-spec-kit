@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Luminos.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3948e9f76c2ffeb01a663eb0d674af1afb6ef0a2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0da7059a05e30a9558af0c743abca0412a1f0aaa")]
 [assembly: System.Reflection.AssemblyProductAttribute("Luminos.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Luminos.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,37 @@
+@model List<Luminos.BLL.Services.OrderSummaryDto>
+@{
+    ViewData["Title"] = "我的訂單";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <h1 class="text-3xl font-bold mb-6">我的訂單</h1>
+
+    @if (!Model.Any())
+    {
+        <p class="text-gray-500">尚無訂單記錄。<a asp-controller="Product" asp-action="Index" class="link link-primary">去逛逛</a></p>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="table w-full">
+                <thead>
+                    <tr><th>訂單編號</th><th>狀態</th><th>金額</th><th>日期</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+                            <td><span class="badge">@order.Status</span></td>
+                            <td>NT$ @order.TotalAmount.ToString("N0")</td>
+                            <td>@order.CreatedAt.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                <a asp-action="Detail" asp-route-id="@order.Id" class="btn btn-xs btn-outline">詳情</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
