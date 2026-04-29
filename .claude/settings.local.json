@@ -24,7 +24,8 @@
       "Bash(npm run *)",
       "Bash(git -C d:/dev/ai-dev-research/research/specs/spec-kit ls-files --others --exclude-standard)",
       "Bash(git rm *)",
-      "Bash(grep -E \"\\\\.\\(dll|pdb|exe|db|gz|cache|json\\\\.cache\\)$\")"
+      "Bash(grep -E \"\\\\.\\(dll|pdb|exe|db|gz|cache|json\\\\.cache\\)$\")",
+      "Bash(git tag *)"
     ]
   }
 }
