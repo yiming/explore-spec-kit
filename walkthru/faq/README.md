@@ -10,4 +10,5 @@
 | FAQ-004 | [FAQ-004-domain-knowledge.md](FAQ-004-domain-knowledge.md) | 業務知識如何融入 Spec.Kit？domain 文件怎麼整理？ |
 | FAQ-005 | [FAQ-005-pre-spec-data-collection.md](FAQ-005-pre-spec-data-collection.md) | Spec 前的資料收集過程，以及 docs/ 如何轉化為 Spec（含實例） |
 | FAQ-006 | [FAQ-006-development-cycle.md](FAQ-006-development-cycle.md) | 一個完整的開發循環：指令順序、產出、停頓檢查點 |
+| FAQ-007 | [FAQ-007-route-as-spec-structure.md](FAQ-007-route-as-spec-structure.md) | 路由設計應體現業務邏輯，並與 Spec 資料夾結構一致 |
 | FAQ-004 | [FAQ-004-tasks-implement-checklist.md](FAQ-004-tasks-implement-checklist.md) | `/speckit-tasks`、`/speckit-implement`、`/speckit-checklist` 深入說明 |

@@ -21,7 +21,9 @@
       "Bash(mkdir -p d:/dev/ai-dev-research/research/specs/spec-kit/luminos-speckit/src/Luminos.Admin)",
       "Bash(npm create *)",
       "Bash(npm install *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(git -C d:/dev/ai-dev-research/research/specs/spec-kit ls-files --others --exclude-standard)",
+      "Bash(git rm *)"
     ]
   }
 }

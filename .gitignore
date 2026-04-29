@@ -1,0 +1,38 @@
+## .NET build artifacts
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+*.nupkg
+*.snupkg
+
+## EF Core
+*.db
+*.db-shm
+*.db-wal
+
+## Node / Vue
+node_modules/
+
+## ASP.NET Core wwwroot — 保留 lib（無 libman.json，需手動追蹤）
+# wwwroot/lib/  ← 不排除，專案沒有 libman.json
+dist/
+*.log
+.env
+.env.*
+!.env.example
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## IDE
+.idea/
+.vscode/
+*.swp
+*~
