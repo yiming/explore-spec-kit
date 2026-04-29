@@ -1,1 +1,0 @@
-import{t as e}from"./axios-DFZX23na.js";var t=`/api/admin/categories`,n=()=>e.get(t),r=n=>e.post(t,n),i=(n,r)=>e.put(`${t}/${n}`,r),a=n=>e.delete(`${t}/${n}`);export{i,a as n,n as r,r as t};

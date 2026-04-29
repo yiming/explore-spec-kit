@@ -25,6 +25,16 @@
 - 功能規格：`specs/features/`（每個功能一份 .md）
 - 專案憲法：`specs/CONSTITUTION.md`
 
+## Domain Knowledge
+實作任何功能前，先閱讀 `docs/domain/summaries/` 中對應的業務邏輯文件：
+- `membership.md`：會員角色、登入保護、邊界情況
+- `content-categories.md`：文章與商品分類架構、slug 規則
+- `pricing-rules.md`：定價結構、庫存、上下架規則
+- `order-lifecycle.md`：訂單狀態流程、取消規則、付款方式
+- `shipping-rules.md`：運費費率表、配送範圍、邊界情況
+
+原始參考文件（Excel/PDF）在 `docs/domain/refs/`，供人工查閱。
+
 ## 開發守則
 - 實作任何功能前，先確認 `specs/features/` 中對應規格存在
 - 規格有歧義時，先列出問題請確認，不自行假設
@@ -35,5 +45,5 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan at:
-specs/002-content-module/plan.md
+specs/003-product-module/plan.md
 <!-- SPECKIT END -->

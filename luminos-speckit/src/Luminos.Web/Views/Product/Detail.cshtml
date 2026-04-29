@@ -1,0 +1,74 @@
+@model Luminos.BLL.Services.ProductDetailDto
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Head {
+    @await Html.PartialAsync("_ProductMeta", Model)
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<div class="container mx-auto px-4 py-8 max-w-5xl">
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- 圖片輪播 -->
+        <div>
+            @if (Model.Images.Any())
+            {
+                <div class="swiper rounded-xl overflow-hidden">
+                    <div class="swiper-wrapper">
+                        @foreach (var img in Model.Images)
+                        {
+                            <div class="swiper-slide">
+                                <img src="@img" alt="@Model.Name" class="w-full h-80 object-cover" />
+                            </div>
+                        }
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            }
+            else
+            {
+                <img src="/images/no-product.jpg" alt="@Model.Name" class="w-full h-80 object-cover rounded-xl" />
+            }
+        </div>
+
+        <!-- 商品資訊 -->
+        <div>
+            <h1 class="text-3xl font-bold mb-4">@Model.Name</h1>
+            <p class="text-3xl text-primary font-bold mb-4">NT$ @Model.Price.ToString("N0")</p>
+
+            <div class="prose mb-6">
+                <p>@Model.Description</p>
+            </div>
+
+            @if (Model.Stock > 0)
+            {
+                <p class="text-sm text-gray-500 mb-4">庫存：@Model.Stock 件</p>
+                <button class="btn btn-primary btn-wide" id="addToCart" data-product-id="@Model.Id">
+                    加入購物車
+                </button>
+            }
+            else
+            {
+                <button class="btn btn-disabled btn-wide" disabled>已售完</button>
+            }
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <a asp-action="Index" class="btn btn-outline btn-sm">← 返回商品列表</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    new Swiper('.swiper', {
+        loop: @(Model.Images.Count > 1 ? "true" : "false"),
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        pagination: { el: '.swiper-pagination' }
+    });
+</script>

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Luminos.BLL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da6b5fa0de1d12d0c5c8cb1e4114ae01552667bf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3948e9f76c2ffeb01a663eb0d674af1afb6ef0a2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Luminos.BLL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Luminos.BLL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

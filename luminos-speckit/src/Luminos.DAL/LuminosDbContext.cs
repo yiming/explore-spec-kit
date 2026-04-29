@@ -11,6 +11,8 @@ public class LuminosDbContext : IdentityDbContext<IdentityUser>
 
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Article> Articles => Set<Article>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductImage> ProductImages => Set<ProductImage>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -19,6 +21,7 @@ public class LuminosDbContext : IdentityDbContext<IdentityUser>
         builder.Entity<Category>(e =>
         {
             e.HasIndex(c => c.Slug).IsUnique();
+            e.Property(c => c.Type).HasDefaultValue("Article");
             e.HasOne(c => c.Parent)
              .WithMany(c => c.Children)
              .HasForeignKey(c => c.ParentId)
@@ -37,6 +40,24 @@ public class LuminosDbContext : IdentityDbContext<IdentityUser>
              .WithMany()
              .HasForeignKey(a => a.AuthorId)
              .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Product>(e =>
+        {
+            e.HasIndex(p => p.Slug).IsUnique();
+            e.HasIndex(p => new { p.IsActive, p.CreatedAt });
+            e.HasOne(p => p.Category)
+             .WithMany(c => c.Products)
+             .HasForeignKey(p => p.CategoryId)
+             .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<ProductImage>(e =>
+        {
+            e.HasOne(pi => pi.Product)
+             .WithMany(p => p.Images)
+             .HasForeignKey(pi => pi.ProductId)
+             .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

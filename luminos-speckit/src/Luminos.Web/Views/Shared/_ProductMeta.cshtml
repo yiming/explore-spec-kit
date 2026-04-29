@@ -1,0 +1,7 @@
+@model Luminos.BLL.Services.ProductDetailDto
+<title>@Model.Name — Luminos 光明數位</title>
+<meta name="description" content="@Model.Description.Substring(0, Math.Min(150, Model.Description.Length))" />
+<meta property="og:title" content="@Model.Name" />
+<meta property="og:description" content="@Model.Description.Substring(0, Math.Min(150, Model.Description.Length))" />
+<meta property="og:image" content="@(Model.Images.FirstOrDefault() ?? "/images/no-product.jpg")" />
+<link rel="canonical" href="@Url.Action("Detail", "Product", new { slug = Model.Slug }, Context.Request.Scheme)" />

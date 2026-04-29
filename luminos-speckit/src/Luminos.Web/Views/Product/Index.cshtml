@@ -1,0 +1,58 @@
+@model Luminos.BLL.Services.PagedResult<Luminos.BLL.Services.ProductDto>
+@{
+    ViewData["Title"] = "商品列表";
+    var category = ViewBag.Category as string;
+    var sort = ViewBag.Sort as string;
+}
+
+<div class="container mx-auto px-4 py-8 max-w-6xl">
+    <h1 class="text-3xl font-bold mb-6">商品列表</h1>
+
+    <div class="flex gap-2 mb-6 items-center">
+        <span class="text-sm text-gray-500">排序：</span>
+        <a asp-action="Index" asp-route-category="@category" asp-route-sort=""
+           class="btn btn-xs @(string.IsNullOrEmpty(sort) ? "btn-primary" : "btn-outline")">最新</a>
+        <a asp-action="Index" asp-route-category="@category" asp-route-sort="price_asc"
+           class="btn btn-xs @(sort == "price_asc" ? "btn-primary" : "btn-outline")">價格低到高</a>
+        <a asp-action="Index" asp-route-category="@category" asp-route-sort="price_desc"
+           class="btn btn-xs @(sort == "price_desc" ? "btn-primary" : "btn-outline")">價格高到低</a>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-gray-500">目前沒有上架商品。</p>
+    }
+    else
+    {
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            @foreach (var p in Model.Items)
+            {
+                <a asp-action="Detail" asp-route-slug="@p.Slug" class="card bg-base-100 shadow hover:shadow-lg transition-shadow">
+                    <figure>
+                        <img src="@(p.MainImage ?? "/images/no-product.jpg")" alt="@p.Name"
+                             class="w-full h-48 object-cover" />
+                    </figure>
+                    <div class="card-body p-4">
+                        <h2 class="card-title text-sm">@p.Name</h2>
+                        <p class="text-primary font-bold">NT$ @p.Price.ToString("N0")</p>
+                        @if (p.Stock == 0)
+                        {
+                            <span class="badge badge-error badge-sm">已售完</span>
+                        }
+                    </div>
+                </a>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <div class="flex justify-center gap-2 mt-8">
+                @for (int pg = 1; pg <= Model.TotalPages; pg++)
+                {
+                    <a asp-action="Index" asp-route-page="@pg" asp-route-category="@category" asp-route-sort="@sort"
+                       class="btn btn-sm @(pg == Model.Page ? "btn-primary" : "btn-outline")">@pg</a>
+                }
+            </div>
+        }
+    }
+</div>
