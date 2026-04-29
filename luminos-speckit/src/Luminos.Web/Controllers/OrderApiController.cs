@@ -28,10 +28,8 @@ public class OrderApiController : Controller
     {
         var order = await _orderService.GetByIdAsync(id);
         if (order is null) return NotFound();
-        if (order.Id != id) return NotFound();
-        // 確認是自己的訂單
-        var orderCheck = await _orderService.GetByIdAsync(id, UserId);
-        if (orderCheck is null) return Forbid();
+        var userOrder = await _orderService.GetByIdAsync(id, UserId);
+        if (userOrder is null) return Forbid();
         return Ok(order);
     }
 }
